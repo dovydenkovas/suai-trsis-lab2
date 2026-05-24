@@ -1,0 +1,248 @@
+openapi: 3.1.0
+info:
+  contact:
+    email: asd@altlinux.org
+  description: REST API for Library web site
+  license:
+    name: License Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: https://www.apache.org/licenses/LICENSE-2.0
+  title: UU Library
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/Book'
+                type: array
+          description: A JSON array of books
+      summary: List all books
+      x-accepts:
+      - application/json
+    post:
+      operationId: addBook
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewBook'
+        description: Book to add
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+          description: Book created
+        "400":
+          description: Invalid input
+      summary: Add a new book
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /books/{bookId}:
+    delete:
+      operationId: deleteBook
+      parameters:
+      - $ref: '#/components/parameters/BookId'
+      responses:
+        "204":
+          description: Book deleted
+        "404":
+          description: Book not found
+      summary: Delete a book
+      x-accepts:
+      - application/json
+    get:
+      operationId: getBook
+      parameters:
+      - $ref: '#/components/parameters/BookId'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+          description: Book details
+        "404":
+          description: Book not found
+      summary: Get full information about book
+      x-accepts:
+      - application/json
+    parameters:
+    - $ref: '#/components/parameters/BookId'
+    post:
+      operationId: reserveBook
+      parameters:
+      - $ref: '#/components/parameters/BookId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationRequest'
+        description: User who wants to reserve the book
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponse'
+          description: Reservation successful
+        "400":
+          description: Book already reserved
+        "404":
+          description: Book or user not found
+      summary: Reserve a book for a user
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+    put:
+      operationId: cancelReservation
+      parameters:
+      - $ref: '#/components/parameters/BookId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationRequest'
+        description: User who wants to cancel the reservation
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationResponse'
+          description: Reservation cancelled
+        "400":
+          description: Reservation does not exist
+        "404":
+          description: Book or user not found
+      summary: Cancel a reservation for a user
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /users/{userId}:
+    get:
+      operationId: getUser
+      parameters:
+      - $ref: '#/components/parameters/UserId'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: User info
+        "404":
+          description: User not found
+      summary: Get full information about user
+      x-accepts:
+      - application/json
+    parameters:
+    - $ref: '#/components/parameters/UserId'
+components:
+  parameters:
+    BookId:
+      description: Identifier of the book
+      explode: false
+      in: path
+      name: bookId
+      required: true
+      schema:
+        minimum: 0
+        type: integer
+      style: simple
+    UserId:
+      description: Identifier of the user
+      explode: true
+      in: query
+      name: userId
+      required: true
+      schema:
+        minimum: 0
+        type: integer
+      style: form
+  schemas:
+    User:
+      example:
+        ticket: ticket
+        name: name
+        id: 0
+      properties:
+        id:
+          description: User identifier
+          type: integer
+        name:
+          type: string
+        ticket:
+          type: string
+      required:
+      - id
+      - name
+      - ticket
+    Book:
+      example:
+        author: author
+        reservedBy: 6
+        id: 0
+        title: title
+      properties:
+        id:
+          description: Book identifier
+          type: integer
+        title:
+          type: string
+        author:
+          type: string
+        reservedBy:
+          description: "User ID who reserved the book, null if free"
+          type: integer
+          nullable: true
+      required:
+      - author
+      - id
+      - title
+    NewBook:
+      example:
+        author: author
+        title: title
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+      required:
+      - author
+      - title
+    ReservationRequest:
+      example:
+        userId: 0
+      properties:
+        userId:
+          description: User performing the action
+          type: integer
+      required:
+      - userId
+    ReservationResponse:
+      example:
+        success: true
+        message: message
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+      - message
+      - success
