@@ -1,248 +1,217 @@
 openapi: 3.1.0
 info:
+  title: UU Library
+  version: 1.0.0
+  description: REST API for Library web site
+  termsOfService: https://www.apache.org/licenses/LICENSE-2.0
   contact:
     email: asd@altlinux.org
-  description: REST API for Library web site
   license:
     name: License Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0.html
-  termsOfService: https://www.apache.org/licenses/LICENSE-2.0
-  title: UU Library
-  version: 1.0.0
-servers:
-- url: /
+
 paths:
   /books:
     get:
+      summary: List all books
       operationId: listBooks
       responses:
         "200":
+          description: A JSON array of books
           content:
             application/json:
               schema:
-                items:
-                  $ref: '#/components/schemas/Book'
                 type: array
-          description: A JSON array of books
-      summary: List all books
-      x-accepts:
-      - application/json
+                items:
+                  $ref: "#/components/schemas/Book"
     post:
+      summary: Add a new book
       operationId: addBook
       requestBody:
+        description: Book to add
+        required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewBook'
-        description: Book to add
-        required: true
+              $ref: "#/components/schemas/NewBook"
       responses:
         "201":
+          description: Book created
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Book'
-          description: Book created
+                $ref: "#/components/schemas/Book"
         "400":
           description: Invalid input
-      summary: Add a new book
-      x-content-type: application/json
-      x-accepts:
-      - application/json
+
   /books/{bookId}:
+    parameters:
+      - $ref: "#/components/parameters/BookId"
+    get:
+      summary: Get full information about book
+      operationId: getBook
+      responses:
+        "200":
+          description: Book details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "404":
+          description: Book not found
     delete:
+      summary: Delete a book
       operationId: deleteBook
-      parameters:
-      - $ref: '#/components/parameters/BookId'
       responses:
         "204":
           description: Book deleted
         "404":
           description: Book not found
-      summary: Delete a book
-      x-accepts:
-      - application/json
-    get:
-      operationId: getBook
-      parameters:
-      - $ref: '#/components/parameters/BookId'
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Book'
-          description: Book details
-        "404":
-          description: Book not found
-      summary: Get full information about book
-      x-accepts:
-      - application/json
+
+  /reserve/{bookId}:
     parameters:
-    - $ref: '#/components/parameters/BookId'
+      - $ref: "#/components/parameters/BookId"
     post:
+      summary: Reserve a book for a user
       operationId: reserveBook
-      parameters:
-      - $ref: '#/components/parameters/BookId'
       requestBody:
+        description: User who wants to reserve the book
+        required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReservationRequest'
-        description: User who wants to reserve the book
-        required: true
+              $ref: "#/components/schemas/ReservationRequest"
       responses:
         "200":
+          description: Reservation successful
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReservationResponse'
-          description: Reservation successful
+                $ref: "#/components/schemas/ReservationResponse"
         "400":
           description: Book already reserved
         "404":
           description: Book or user not found
-      summary: Reserve a book for a user
-      x-content-type: application/json
-      x-accepts:
-      - application/json
-    put:
+    delete:
+      summary: Cancel a reservation for a user
       operationId: cancelReservation
-      parameters:
-      - $ref: '#/components/parameters/BookId'
       requestBody:
+        description: User who wants to cancel the reservation
+        required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReservationRequest'
-        description: User who wants to cancel the reservation
-        required: true
+              $ref: "#/components/schemas/ReservationRequest"
       responses:
         "200":
+          description: Reservation cancelled
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReservationResponse'
-          description: Reservation cancelled
+                $ref: "#/components/schemas/ReservationResponse"
         "400":
           description: Reservation does not exist
         "404":
           description: Book or user not found
-      summary: Cancel a reservation for a user
-      x-content-type: application/json
-      x-accepts:
-      - application/json
+
   /users/{userId}:
+    parameters:
+      - $ref: "#/components/parameters/UserId"
     get:
+      summary: Get full information about user
       operationId: getUser
-      parameters:
-      - $ref: '#/components/parameters/UserId'
       responses:
         "200":
+          description: User info
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/User'
-          description: User info
+                $ref: "#/components/schemas/User"
         "404":
           description: User not found
-      summary: Get full information about user
-      x-accepts:
-      - application/json
-    parameters:
-    - $ref: '#/components/parameters/UserId'
+
 components:
   parameters:
     BookId:
-      description: Identifier of the book
-      explode: false
-      in: path
       name: bookId
+      in: path
       required: true
+      description: Identifier of the book
       schema:
-        minimum: 0
         type: integer
-      style: simple
+        minimum: 0
+
     UserId:
-      description: Identifier of the user
-      explode: true
-      in: query
       name: userId
+      in: query
       required: true
+      description: Identifier of the user
       schema:
-        minimum: 0
         type: integer
-      style: form
+        minimum: 0
+
   schemas:
     User:
-      example:
-        ticket: ticket
-        name: name
-        id: 0
+      type: object
       properties:
         id:
-          description: User identifier
           type: integer
+          description: User identifier
         name:
           type: string
         ticket:
           type: string
       required:
-      - id
-      - name
-      - ticket
+        - id
+        - name
+        - ticket
+
     Book:
-      example:
-        author: author
-        reservedBy: 6
-        id: 0
-        title: title
+      type: object
       properties:
         id:
-          description: Book identifier
           type: integer
+          description: Book identifier
         title:
           type: string
         author:
           type: string
         reservedBy:
-          description: "User ID who reserved the book, null if free"
           type: integer
           nullable: true
+          description: User ID who reserved the book, null if free
       required:
-      - author
-      - id
-      - title
+        - id
+        - title
+        - author
+
     NewBook:
-      example:
-        author: author
-        title: title
+      type: object
       properties:
         title:
           type: string
         author:
           type: string
       required:
-      - author
-      - title
+        - title
+        - author
+
     ReservationRequest:
-      example:
-        userId: 0
+      type: object
       properties:
         userId:
-          description: User performing the action
           type: integer
+          description: User performing the action
       required:
-      - userId
+        - userId
+
     ReservationResponse:
-      example:
-        success: true
-        message: message
+      type: object
       properties:
         success:
           type: boolean
         message:
           type: string
       required:
-      - message
-      - success
+        - success
+        - message

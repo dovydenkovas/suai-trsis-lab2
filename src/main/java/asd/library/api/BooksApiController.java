@@ -4,8 +4,6 @@ import asd.library.model.Book;
 import asd.library.model.NewBook;
 import asd.library.model.ReservationRequest;
 import asd.library.model.ReservationResponse;
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -30,14 +28,46 @@ import org.springframework.web.multipart.MultipartFile;
 public class BooksApiController implements BooksApi {
 
     private final NativeWebRequest request;
+    private final asd.library.service.LibraryService svc;
 
     @Autowired
-    public BooksApiController(NativeWebRequest request) {
+    public BooksApiController(
+        NativeWebRequest request,
+        asd.library.service.LibraryService svc
+    ) {
         this.request = request;
+        this.svc = svc;
     }
 
     @Override
     public Optional<NativeWebRequest> getRequest() {
         return Optional.ofNullable(request);
+    }
+
+    @Override
+    public ResponseEntity<Book> addBook(@RequestBody NewBook newBook) {
+        Book b = svc.addBook(newBook);
+        return new ResponseEntity<>(b, HttpStatus.CREATED);
+    }
+
+    @Override
+    public ResponseEntity<Void> deleteBook(Integer bookId) {
+        boolean ok = svc.deleteBook(bookId);
+        return ok
+            ? new ResponseEntity<>(HttpStatus.NO_CONTENT)
+            : new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @Override
+    public ResponseEntity<Book> getBook(Integer bookId) {
+        return svc
+            .getBook(bookId)
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
+    }
+
+    @Override
+    public ResponseEntity<List<Book>> listBooks() {
+        return ResponseEntity.ok(svc.listBooks());
     }
 }

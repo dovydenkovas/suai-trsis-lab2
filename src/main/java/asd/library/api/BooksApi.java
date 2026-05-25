@@ -20,14 +20,14 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 // import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import javax.validation.Valid;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Generated;
+import javax.validation.Valid;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -91,83 +91,6 @@ public interface BooksApi {
                 ) {
                     String exampleString =
                         "{ \"author\" : \"author\", \"reservedBy\" : 6, \"id\" : 0, \"title\" : \"title\" }";
-                    ApiUtil.setExampleResponse(
-                        request,
-                        "application/json",
-                        exampleString
-                    );
-                    break;
-                }
-            }
-        });
-        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
-    }
-
-    /**
-     * PUT /books/{bookId} : Cancel a reservation for a user
-     *
-     * @param bookId Identifier of the book (required)
-     * @param reservationRequest User who wants to cancel the reservation (required)
-     * @return Reservation cancelled (status code 200)
-     *         or Reservation does not exist (status code 400)
-     *         or Book or user not found (status code 404)
-     */
-    @Operation(
-        operationId = "cancelReservation",
-        summary = "Cancel a reservation for a user",
-        responses = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "Reservation cancelled",
-                content = {
-                    @Content(
-                        mediaType = "application/json",
-                        schema = @Schema(
-                            implementation = ReservationResponse.class
-                        )
-                    ),
-                }
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "Reservation does not exist"
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "Book or user not found"
-            ),
-        }
-    )
-    @RequestMapping(
-        method = RequestMethod.PUT,
-        value = "/books/{bookId}",
-        produces = { "application/json" },
-        consumes = { "application/json" }
-    )
-    default ResponseEntity<ReservationResponse> cancelReservation(
-        @Min(0) @Parameter(
-            name = "bookId",
-            description = "Identifier of the book",
-            required = true,
-            in = ParameterIn.PATH
-        ) @PathVariable("bookId") Integer bookId,
-        @Parameter(
-            name = "ReservationRequest",
-            description = "User who wants to cancel the reservation",
-            required = true
-        ) @Valid @RequestBody ReservationRequest reservationRequest
-    ) {
-        getRequest().ifPresent(request -> {
-            for (MediaType mediaType : MediaType.parseMediaTypes(
-                request.getHeader("Accept")
-            )) {
-                if (
-                    mediaType.isCompatibleWith(
-                        MediaType.valueOf("application/json")
-                    )
-                ) {
-                    String exampleString =
-                        "{ \"success\" : true, \"message\" : \"message\" }";
                     ApiUtil.setExampleResponse(
                         request,
                         "application/json",
@@ -307,83 +230,6 @@ public interface BooksApi {
                 ) {
                     String exampleString =
                         "[ { \"author\" : \"author\", \"reservedBy\" : 6, \"id\" : 0, \"title\" : \"title\" }, { \"author\" : \"author\", \"reservedBy\" : 6, \"id\" : 0, \"title\" : \"title\" } ]";
-                    ApiUtil.setExampleResponse(
-                        request,
-                        "application/json",
-                        exampleString
-                    );
-                    break;
-                }
-            }
-        });
-        return new ResponseEntity<>(HttpStatus.NOT_IMPLEMENTED);
-    }
-
-    /**
-     * POST /books/{bookId} : Reserve a book for a user
-     *
-     * @param bookId Identifier of the book (required)
-     * @param reservationRequest User who wants to reserve the book (required)
-     * @return Reservation successful (status code 200)
-     *         or Book already reserved (status code 400)
-     *         or Book or user not found (status code 404)
-     */
-    @Operation(
-        operationId = "reserveBook",
-        summary = "Reserve a book for a user",
-        responses = {
-            @ApiResponse(
-                responseCode = "200",
-                description = "Reservation successful",
-                content = {
-                    @Content(
-                        mediaType = "application/json",
-                        schema = @Schema(
-                            implementation = ReservationResponse.class
-                        )
-                    ),
-                }
-            ),
-            @ApiResponse(
-                responseCode = "400",
-                description = "Book already reserved"
-            ),
-            @ApiResponse(
-                responseCode = "404",
-                description = "Book or user not found"
-            ),
-        }
-    )
-    @RequestMapping(
-        method = RequestMethod.POST,
-        value = "/books/{bookId}",
-        produces = { "application/json" },
-        consumes = { "application/json" }
-    )
-    default ResponseEntity<ReservationResponse> reserveBook(
-        @Min(0) @Parameter(
-            name = "bookId",
-            description = "Identifier of the book",
-            required = true,
-            in = ParameterIn.PATH
-        ) @PathVariable("bookId") Integer bookId,
-        @Parameter(
-            name = "ReservationRequest",
-            description = "User who wants to reserve the book",
-            required = true
-        ) @Valid @RequestBody ReservationRequest reservationRequest
-    ) {
-        getRequest().ifPresent(request -> {
-            for (MediaType mediaType : MediaType.parseMediaTypes(
-                request.getHeader("Accept")
-            )) {
-                if (
-                    mediaType.isCompatibleWith(
-                        MediaType.valueOf("application/json")
-                    )
-                ) {
-                    String exampleString =
-                        "{ \"success\" : true, \"message\" : \"message\" }";
                     ApiUtil.setExampleResponse(
                         request,
                         "application/json",

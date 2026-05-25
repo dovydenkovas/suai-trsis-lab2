@@ -1,8 +1,6 @@
 package asd.library.api;
 
 import asd.library.model.User;
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -27,14 +25,21 @@ import org.springframework.web.multipart.MultipartFile;
 public class UsersApiController implements UsersApi {
 
     private final NativeWebRequest request;
+    private final asd.library.service.LibraryService svc;
 
     @Autowired
-    public UsersApiController(NativeWebRequest request) {
+    public UsersApiController(NativeWebRequest request, asd.library.service.LibraryService svc) {
         this.request = request;
+        this.svc = svc;
     }
 
     @Override
     public Optional<NativeWebRequest> getRequest() {
         return Optional.ofNullable(request);
+    }
+
+    @Override
+    public ResponseEntity<User> getUser(Integer userId) {
+        return svc.getUser(userId).map(ResponseEntity::ok).orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 }

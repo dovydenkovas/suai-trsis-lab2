@@ -67,6 +67,10 @@ paths:
           description: Book deleted
         "404":
           description: Book not found
+
+  /reserve/{bookId}:
+    parameters:
+      - $ref: "#/components/parameters/BookId"
     post:
       summary: Reserve a book for a user
       operationId: reserveBook
@@ -88,7 +92,7 @@ paths:
           description: Book already reserved
         "404":
           description: Book or user not found
-    put:
+    delete:
       summary: Cancel a reservation for a user
       operationId: cancelReservation
       requestBody:
