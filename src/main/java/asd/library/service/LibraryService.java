@@ -54,16 +54,16 @@ public class LibraryService {
         addBook(new NewBook("Поддай пару!", "Терри Пратчетт"));
         addBook(new NewBook("Пастушья корона", "Терри Пратчетт"));
 
-        users.put(0, new User(0, "Ваймс", "177"));
-        users.put(1, new User(1, "Ринсвинд", "13"));
-        users.put(2, new User(2, "Матушка", "1"));
-        users.put(3, new User(3, "Смерть", "null"));
-        users.put(4, new User(4, "Липвиг", "7"));
+        users.put(1, new User(1, "Ваймс", "177"));
+        users.put(2, new User(2, "Ринсвинд", "13"));
+        users.put(3, new User(3, "Матушка", "1"));
+        users.put(4, new User(4, "Смерть", "null"));
+        users.put(5, new User(5, "Липвиг", "7"));
 
-        reserveBook(6, new ReservationRequest(0)); // Ваймс взял "Стража! Стража!"
-        reserveBook(13, new ReservationRequest(0)); // Ваймс взял "К оружию! К оружию!"
-        reserveBook(0, new ReservationRequest(1)); // Ринсвинд взял "Цвет волшебства"
-        reserveBook(3, new ReservationRequest(3)); // Смерть взял "Мор, ученик Смерти"
+        reserveBook(6, new ReservationRequest(1)); // Ваймс взял "Стража! Стража!"
+        reserveBook(13, new ReservationRequest(1)); // Ваймс взял "К оружию! К оружию!"
+        reserveBook(0, new ReservationRequest(2)); // Ринсвинд взял "Цвет волшебства"
+        reserveBook(3, new ReservationRequest(4)); // Смерть взял "Мор, ученик Смерти"
     }
 
     public synchronized Book addBook(NewBook nb) {
